@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="mego.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>MEGO PLAYSTATION — تثبيت الكاش</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+</head>
+<body>
+
+<div class="aura" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <span class="brand">MEGO<em>PLAYSTATION</em></span>
+    <span class="host-tag">OFFLINE CACHE</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="shapes" aria-hidden="true"><span style="color:#2ee6a8">&#9651;</span><span style="color:#ff6079">&#9711;</span><span style="color:#2e8bff">&#10005;</span><span style="color:#c86bff">&#9633;</span></div>
+
+      <img class="logo" src="assets/logo.png" alt="MEGO PLAYSTATION — 010 2710 9106" width="1156" height="192">
+
+      <p class="kicker">Offline Cache</p>
+      <h1>بنثبّت الكاش</h1>
+      <p class="lead">استنى ثواني — الصفحة بتنزّل ملفات GoldHEN على الجهاز مرة واحدة، وبعد كده هتشتغل من غير نت.</p>
+
+      <div id="cacheMsg" class="status">Starting Cache Installation...</div>
+
+      <div class="progress"><span id="bar"></span></div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">افتح الصفحة الرئيسية</a>
+      </div>
+
+      <p class="hint">أول ما يقول «تم تثبيت الكاش» — اقفل المتصفح وافتحه تاني، وبعدها افتح نفس اللينك.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="foot-brand">MEGO PLAYSTATION <span>·</span> 010 2710 9106</p>
+    <p class="credits">GoldHEN by SiSTR0 · PSFree by anonymous · Host by MEGO PLAYSTATION</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ac = window.applicationCache;
+  var msg = document.getElementById("cacheMsg");
+  var bar = document.getElementById("bar");
+  var last = 0;
+
+  function setPct(p) {
+    if (p > last) {
+      last = p;
+      bar.style.width = p + "%";
+    }
+  }
+
+  function done() {
+    setPct(100);
+    msg.className = "status status-ok";
+    msg.innerHTML = "تم تثبيت الكاش ✔ — اقفل المتصفح وافتحه تاني";
+  }
+
+  function fail() {
+    msg.className = "status status-bad";
+    msg.innerHTML = "Error Installing Cache! - Clear Browser Data and Re-Open ...";
+  }
+
+  if (!ac) {
+    msg.className = "status status-bad";
+    msg.innerHTML = "المتصفح ده مش بيدعم تثبيت الكاش";
+    return;
+  }
+
+  try {
+    ac.addEventListener("progress", function (e) {
+      if (e.total > 0) {
+        var p = Math.round(e.loaded / e.total * 100);
+        setPct(p);
+        msg.className = "status";
+        msg.innerHTML = "Installing Cache: " + p + "%";
+      }
+    }, false);
+
+    ac.addEventListener("cached", done, false);
+    ac.addEventListener("updateready", function () {
+      try { ac.swapCache(); } catch (er) {}
+      done();
+    }, false);
+    ac.addEventListener("error", fail, false);
+
+    if (ac.status === 1 || ac.status === 4) { done(); }
+  } catch (e) {
+    fail();
+  }
+
+  setTimeout(function () {
+    if (ac.status === 1 || ac.status === 4) { done(); }
+  }, 1500);
+})();
+</script>
+</body>
+</html>
