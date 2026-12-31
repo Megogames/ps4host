@@ -20,6 +20,38 @@
   var cacheBtn = byId("cacheBtn");
   var hint = byId("hint");
 
+  /* ---- remember that GoldHEN got loaded (so we never run the exploit twice) ---- */
+  var OK_KEY = "mego_ok_at";
+  var RAN_KEY = "mego_ran";
+
+  function okAt() {
+    try { return parseInt(localStorage.getItem(OK_KEY) || "0", 10) || 0; } catch (e) { return 0; }
+  }
+
+  function markOk() {
+    try {
+      localStorage.setItem(OK_KEY, String(new Date().getTime()));
+      localStorage.removeItem("mego_fail_at");
+      sessionStorage.setItem(RAN_KEY, "1");
+    } catch (e) {}
+  }
+
+  function failAt() {
+    try { return parseInt(localStorage.getItem("mego_fail_at") || "0", 10) || 0; } catch (e) { return 0; }
+  }
+
+  function markFail() {
+    try { localStorage.setItem("mego_fail_at", String(new Date().getTime())); } catch (e) {}
+  }
+
+  function alreadyRan() {
+    try { if (sessionStorage.getItem(RAN_KEY) === "1") { return true; } } catch (e) {}
+    var t = okAt();
+    if (t > 0 && (new Date().getTime() - t) < 5 * 60 * 1000) { return true; }
+    var f = failAt();
+    return f > 0 && (new Date().getTime() - f) < 2 * 60 * 1000;
+  }
+
   /* ---- firmware chip ---- */
   if (info.isPS4) {
     if (info.group) {
@@ -79,11 +111,34 @@
 
   /* ---- run payload ---- */
   var started = false;
+  var watcher = null;
 
   function fail(msg) {
     msgs.className = "status status-bad";
     msgs.style.color = "";
     msgs.innerHTML = msg;
+  }
+
+  /* watch what the exploit writes in #msgs, so we know when it finished */
+  function watchResult() {
+    if (watcher) { return; }
+    watcher = setInterval(function () {
+      var txt = msgs.innerHTML || "";
+      if (txt.indexOf("Loaded") !== -1) {
+        clearInterval(watcher);
+        watcher = null;
+        markOk();
+        msgs.className = "status status-ok";
+        msgs.style.color = "";
+        hint.innerHTML = "تم تشغيل GoldHEN ✔ — اقفل المتصفح كليًا. لو عملت ريستارت للجهاز بعدين، افتح نفس اللينك تاني.";
+      } else if (txt.indexOf("Failed") !== -1) {
+        clearInterval(watcher);
+        watcher = null;
+        markFail();
+        msgs.className = "status status-bad";
+        hint.innerHTML = "لو الجهاز كان عليه GoldHEN قبل كده: اعمل ريستارت للجهاز، اقفل المتصفح بالكامل وافتحه تاني. ولو طلعت رسالة «لا توجد مساحة كافية»، امسح بيانات المتصفح من إعدادات الجهاز وجرّب تاني.";
+      }
+    }, 400);
   }
 
   function start() {
@@ -93,6 +148,7 @@
     msgs.className = "status";
     msgs.style.color = "";
     msgs.innerHTML = "Loading GoldHEN v2.4b19.3... Please Wait";
+    watchResult();
 
     var s = document.createElement("script");
 
@@ -132,7 +188,13 @@
     document.head.appendChild(s);
   }
 
-  runBtn.onclick = function () { start(); };
+  runBtn.onclick = function () {
+    if (started) {
+      hint.innerHTML = "الهاك اشتغل في الصفحة دي خلاص ✔ عايز تشغّله تاني؟ اقفل المتصفح كليًا وافتح نفس اللينك من جديد.";
+      return;
+    }
+    start();
+  };
 
   cacheBtn.onclick = function () {
     window.location.href = "offline.html";
@@ -156,8 +218,19 @@
     }
   }
 
+  function autoStart() {
+    if (alreadyRan()) {
+      msgs.className = "status status-ok";
+      msgs.style.color = "";
+      msgs.innerHTML = "GoldHEN شغال عندك بالفعل ✔";
+      hint.innerHTML = "مش محتاج تشغّله تاني — لو الجهاز عمل ريستارت اضغط زر «تشغيل GoldHEN» من فوق.";
+      return;
+    }
+    start();
+  }
+
   if (cached) {
-    setTimeout(start, 700);
+    setTimeout(autoStart, 700);
   } else if (ac) {
     checkManifest(function (ok) {
       if (ok) {
@@ -166,10 +239,10 @@
       }
       cacheBtn.style.display = "none";
       hint.innerHTML = "الأوفلاين مش متاح على اللينك ده — تشغيل GoldHEN محتاج نت.";
-      start();
+      autoStart();
     });
   } else {
-    setTimeout(start, 700);
+    setTimeout(autoStart, 700);
   }
 
   /* ---- keep the cache fresh in the background (PS4 appcache) ---- */
