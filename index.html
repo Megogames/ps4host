@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" manifest="mego.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,25 +46,63 @@
 
       <p class="kicker">PS4 GoldHEN Host</p>
       <h1>GoldHEN v2.4b19.3</h1>
-      <p class="lead">افتح اللينك ده من متصفح البلايستيشن — الصفحة بتقرا الفيرموير بتاعك وتشغّل GoldHEN لوحدها. وأول مرة بتنزّل كاش على الجهاز، فيشتغل بعد كده من غير نت.</p>
+      <p class="lead">افتح اللينك ده من متصفح البلايستيشن — الصفحة بتنزّل الكاش لوحدها أول مرة، وبعدها بتشغّل GoldHEN لوحدها كمان. مش محتاج تضغط أي زرار.</p>
 
       <div class="chip" id="fwchip">جاري قراءة الفيرموير...</div>
 
       <div id="msgs" class="status">Loading GoldHEN v2.4b19.3... Please Wait</div>
 
+      <div class="progress" id="progress"><span id="bar"></span></div>
+
       <div class="actions" id="actions">
-        <button type="button" class="btn btn-primary" id="runBtn">تشغيل GoldHEN</button>
-        <button type="button" class="btn btn-ghost" id="cacheBtn">تنزيل الكاش للأوفلاين</button>
+        <button type="button" class="btn btn-primary" id="runBtn">تشغيل GoldHEN يدويًا</button>
       </div>
 
       <p class="hint" id="hint"></p>
+
+      <div class="fwpick" id="fwpick">
+        <button type="button" class="fwtoggle" id="fwtoggle">الفيرموير مش اتقرا؟ اختار إصدارك من هنا</button>
+        <div class="fwlist" id="fwlist" style="display:none">
+          <button type="button" data-g="505" data-fw="5.05">5.05</button>
+          <button type="button" data-g="505" data-fw="5.07">5.07</button>
+          <button type="button" data-g="700" data-fw="7.00">7.00</button>
+          <button type="button" data-g="700" data-fw="7.01">7.01</button>
+          <button type="button" data-g="700" data-fw="7.02">7.02</button>
+          <button type="button" data-g="700" data-fw="7.50">7.50</button>
+          <button type="button" data-g="700" data-fw="7.51">7.51</button>
+          <button type="button" data-g="700" data-fw="7.55">7.55</button>
+          <button type="button" data-g="700" data-fw="8.00">8.00</button>
+          <button type="button" data-g="700" data-fw="8.01">8.01</button>
+          <button type="button" data-g="700" data-fw="8.03">8.03</button>
+          <button type="button" data-g="700" data-fw="8.50">8.50</button>
+          <button type="button" data-g="700" data-fw="8.52">8.52</button>
+          <button type="button" data-g="wobkot" data-fw="9.00">9.00</button>
+          <button type="button" data-g="wobkot" data-fw="9.03">9.03</button>
+          <button type="button" data-g="wobkot" data-fw="9.04">9.04</button>
+          <button type="button" data-g="wobkot" data-fw="9.50">9.50</button>
+          <button type="button" data-g="wobkot" data-fw="9.51">9.51</button>
+          <button type="button" data-g="wobkot" data-fw="9.60">9.60</button>
+          <button type="button" data-g="wobkot" data-fw="10.00">10.00</button>
+          <button type="button" data-g="wobkot" data-fw="10.01">10.01</button>
+          <button type="button" data-g="wobkot" data-fw="10.50">10.50</button>
+          <button type="button" data-g="wobkot" data-fw="10.70">10.70</button>
+          <button type="button" data-g="wobkot" data-fw="10.71">10.71</button>
+          <button type="button" data-g="wobkot" data-fw="11.00">11.00</button>
+          <button type="button" data-g="wobkot" data-fw="12.00">12.00</button>
+          <button type="button" data-g="wobkot" data-fw="12.02">12.02</button>
+          <button type="button" data-g="wobkot" data-fw="13.00">13.00</button>
+          <button type="button" data-g="wobkot" data-fw="13.02">13.02</button>
+          <button type="button" data-g="wobkot" data-fw="14.00">14.00</button>
+          <button type="button" data-g="wobkot" data-fw="14.02">14.02</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section" id="versions">
     <div class="wrap">
-      <h2>الإصدارات المدعومة</h2>
-      <p class="sec-lead">كل فيرموير من 5.05 لحد 14.02 — الصفحة بتختار النسخة المناسبة لوحدها.</p>
+      <h2>كل الإصدارات على صفحة واحدة</h2>
+      <p class="sec-lead">كل فيرموير من 5.05 لحد 14.02 — الصفحة بتختار النسخة المناسبة لوحدها، مفيش صفحات تانية.</p>
 
       <div class="cards">
         <article class="card" data-group="505">
@@ -102,27 +140,31 @@
 
   <section class="section" id="how">
     <div class="wrap">
-      <h2>إزاي تشغّله</h2>
+      <h2>إزاي تشتغل</h2>
       <ol class="steps">
         <li>
           <b data-n="1">افتح اللينك من متصفح PS4</b>
-          <span>اكتب الرابط في متصفح البلايستيشن.</span>
+          <span>اكتب الرابط في متصفح البلايستيشن وخلاص.</span>
         </li>
         <li>
-          <b data-n="2">أول مرة بس: استنى الكاش</b>
-          <span>الصفحة بتنزّل حوالي 1.5 ميجا لوحدها. لما يقول «تم التثبيت» — اقفل المتصفح وافتحه تاني.</span>
+          <b data-n="2">أول مرة: الكاش بينزل لوحده</b>
+          <span>الصفحة بتنزّل حوالي 1.5 ميجا لوحدها من غير ما تضغط حاجة، وبعدها بتشغّل GoldHEN على طول.</span>
         </li>
         <li>
-          <b data-n="3">بعد كده من غير نت</b>
-          <span>نفس اللينك هيفتح من الجهاز على طول، وGoldHEN هيشتغل لوحده مرة واحدة. لو GoldHEN شغال عندك خلاص الصفحة مش هتعيد الهاك تاني.</span>
+          <b data-n="3">لما يقول «اقفل المتصفح»</b>
+          <span>اقفل المتصفح بالكامل (زرار PS → Close Browser) وافتحه تاني، وادخل نفس اللينك — GoldHEN هيشتغل لوحده أوتوماتيك.</span>
         </li>
         <li>
-          <b data-n="4">لو طلعلك «مش مدعوم»</b>
-          <span>يبقى رقم الفيرموير بتاعك خارج القائمة اللي فوق.</span>
+          <b data-n="4">بعد كده من غير نت</b>
+          <span>نفس اللينك هيفتح من الجهاز على طول، وGoldHEN هيشتغل لوحده كل مرة تفتح الصفحة.</span>
         </li>
         <li>
-          <b data-n="5">لو طلعت «لا توجد مساحة كافية»</b>
-          <span>اقفل المتصفح بالكامل (من زرار PS → Close Browser) وافتحه تاني. لو كررها اعمل ريستارت للجهاز. ولو لسه، امسح بيانات المتصفح من إعدادات الجهاز.</span>
+          <b data-n="5">لو طلعلك «مش مدعوم»</b>
+          <span>اختار إصدارك من القائمة اللي فوق تحت «الفيرموير مش اتقرا؟».</span>
+        </li>
+        <li>
+          <b data-n="6">لو طلعت «لا توجد مساحة كافية»</b>
+          <span>اقفل المتصفح بالكامل وافتحه تاني. لو كررها اعمل ريستارت للجهاز. ولو لسه، امسح بيانات المتصفح من إعدادات الجهاز.</span>
         </li>
       </ol>
     </div>
